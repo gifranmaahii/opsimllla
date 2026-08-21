@@ -18,6 +18,8 @@ $root   = realpath(__DIR__ . '/..');
 $target = realpath($root . '/' . $uri);
 
 if ($target && strpos($target, $root) === 0 && is_file($target)) {
+    // Pastikan relative path di file PHP bekerja dari root project
+    chdir($root);
     include $target;
 } else {
     http_response_code(404);
