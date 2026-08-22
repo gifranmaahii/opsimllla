@@ -5,13 +5,13 @@
  * - Jika tidak, fallback ke MySQL lokal (XAMPP).
  */
 
-$isSupabase = getenv('DB_HOST') && strpos(getenv('DB_HOST'), 'supabase.co') !== false;
+$host = getenv('DB_HOST');
+$isSupabase = $host && (stripos($host, 'supabase.co') !== false || stripos($host, 'supabase.com') !== false);
 
 try {
     if ($isSupabase) {
         require_once __DIR__ . '/lib/PgSQLAdapter.php';
 
-        $host     = getenv('DB_HOST');
         $dbname   = getenv('DB_NAME') ?: 'postgres';
         $user     = getenv('DB_USER') ?: 'postgres';
         $password = getenv('DB_PASS') ?: getenv('DB_PASSWORD') ?: '';
@@ -19,7 +19,7 @@ try {
 
         // Shared pooler/Supavisor (serverless) biasanya pakai port 6543,
         // sedangkan direct connection Supabase pakai 5432.
-        $port = getenv('DB_PORT') ?: (strpos($host, 'pooler.supabase.com') !== false ? 6543 : 5432);
+        $port = getenv('DB_PORT') ?: (stripos($host, 'pooler.supabase.') !== false ? 6543 : 5432);
 
         $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=$sslmode;connect_timeout=10";
 
