@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $plate_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM fleet_status WHERE plate_id='$plate_id'");
-  $data = $row_od->fetch();
+  $plate_id = $_GET['id'] ?? '';
+  $stmt = $dbconnect->prepare('SELECT * FROM fleet_status WHERE plate_id = ?');
+  $stmt->execute([$plate_id]);
+  $data = $stmt->fetch();
 ?>
 	
 	

@@ -1,17 +1,34 @@
-<?php 
-
+<?php
 include "../config/conn.php";
 
-    $so_id = $_POST['so_id'];
-    $tenant = $_POST['tenant'];
-    $sku = $_POST['sku'];
-    $category = $_POST['category'];
-	$quantity = $_POST['quantity_per_box'];
-	$address = $_POST['address'];
-	$status = $_POST['status'];
+$tenant = $_POST['tenant'] ?? '';
+$sku = $_POST['sku'] ?? '';
+$category = $_POST['category'] ?? '';
+$quantity = $_POST['quantity_per_box'] ?? '';
+$address = $_POST['address'] ?? '';
+$status = $_POST['status'] ?? '';
+$so_id = $_POST['so_id'] ?? '';
 
-$row = $dbconnect->query("UPDATE picking_list SET tenant='$tenant', sku='$sku', category='$category', 
-quantity='$quantity', address='$address', status='$status', WHERE so_id='$so_id'");
+if ($quantity !== '' && !ctype_digit((string)$quantity)) {
+    echo "Error: quantity must be numeric";
+    exit;
+}
 
-header("location:../views/user/warehouse/delivery_order.php?page=2A");
+if ($so_id !== '' && !ctype_digit((string)$so_id)) {
+    echo "Error: so_id must be numeric";
+    exit;
+}
+
+try {
+    $dbconnect->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $stmt = $dbconnect->prepare("UPDATE picking_list SET tenant=?, sku=?, category=?, 
+quantity=?, address=?, status=? WHERE so_id=?");
+    $stmt->execute([$tenant, $sku, $category, $quantity, $address, $status, $so_id]);
+    header("location:../views/user/warehouse/delivery_order.php?page=2A");
+    exit;
+} catch (PDOException $e) {
+    echo "Error: " . $e->getMessage();
+}
+
+$dbconnect = null;
 ?>

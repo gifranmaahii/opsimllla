@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $picking_list_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM picking_list WHERE picking_list_id='$picking_list_id'");
-  $data = $row_od->fetch();
+  $picking_list_id = $_GET['id'] ?? '';
+  $stmt = $dbconnect->prepare('SELECT * FROM picking_list WHERE picking_list_id = ?');
+  $stmt->execute([$picking_list_id]);
+  $data = $stmt->fetch();
 ?>
 	
 	

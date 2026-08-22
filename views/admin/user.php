@@ -1,6 +1,6 @@
 <?php 
   include 'header.php'; 
-  $row = $dbconnect->query("SELECT * FROM user")
+  $row = $dbconnect->query("SELECT * FROM users")
 ?>
 
 <!-- Page Heading -->

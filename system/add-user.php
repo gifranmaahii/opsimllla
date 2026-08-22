@@ -17,7 +17,7 @@
     try {
         $dbconnect->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $stmt = $dbconnect->prepare(
-            "INSERT INTO user (username, password, user_name, user_bank, account_number, division_id) VALUES (?, ?, ?, ?, ?, ?)"
+            "INSERT INTO users (username, password, user_name, user_bank, account_number, division_id) VALUES (?, ?, ?, ?, ?, ?)"
         );
         $stmt->execute([$username, $password, $user_name, $user_bank, $account_number, $division_id]);
         header("location:../views/admin/user.php?page=1A");

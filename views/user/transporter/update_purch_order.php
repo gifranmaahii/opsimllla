@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $po_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM delivery_order WHERE po_id='$po_id'");
-  $data = $row_od->fetch();
+  $po_id = $_GET['id'] ?? '';
+  $stmt_od = $dbconnect->prepare('SELECT * FROM delivery_order WHERE po_id = ?');
+  $stmt_od->execute([$po_id]);
+  $data = $stmt_od->fetch();
 ?>
 	
 	

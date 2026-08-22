@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $shipment_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM shipment_status WHERE shipment_id='$shipment_id'");
-  $data = $row_od->fetch();
+  $shipment_id = $_GET['id'] ?? '';
+  $stmt = $dbconnect->prepare('SELECT * FROM shipment_status WHERE shipment_id = ?');
+  $stmt->execute([$shipment_id]);
+  $data = $stmt->fetch();
 ?>
 	
 	

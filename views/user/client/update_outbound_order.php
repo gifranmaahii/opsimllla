@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $so_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM outbound_mng WHERE so_id='$so_id'");
-  $data = $row_od->fetch();
+  $so_id = $_GET['id'] ?? '';
+  $stmt = $dbconnect->prepare('SELECT * FROM outbound_mng WHERE so_id = ?');
+  $stmt->execute([$so_id]);
+  $data = $stmt->fetch();
 ?>
 	
 	

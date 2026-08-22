@@ -1,8 +1,9 @@
 <?php 
   include 'header.php'; 
-  $smu_id = $_GET['id'];
-  $row_od = $dbconnect->query("SELECT * FROM inbound_mng WHERE smu_id='$smu_id'");
-  $data = $row_od->fetch();
+  $smu_id = $_GET['id'] ?? '';
+  $stmt = $dbconnect->prepare('SELECT * FROM inbound_mng WHERE smu_id = ?');
+  $stmt->execute([$smu_id]);
+  $data = $stmt->fetch();
 ?>
 	
 	
