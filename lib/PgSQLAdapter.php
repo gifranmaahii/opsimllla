@@ -17,6 +17,7 @@ class PgSQLAdapter extends PDO
         parent::__construct($dsn, $username, $password, $options);
     }
 
+    #[\ReturnTypeWillChange]
     public function query($sql, $fetchMode = null, ...$args)
     {
         $sql = $this->translate($sql);
@@ -26,12 +27,14 @@ class PgSQLAdapter extends PDO
         return parent::query($sql, $fetchMode, ...$args);
     }
 
+    #[\ReturnTypeWillChange]
     public function prepare($sql, $options = [])
     {
         $sql = $this->translate($sql);
         return parent::prepare($sql, $options);
     }
 
+    #[\ReturnTypeWillChange]
     public function exec($sql)
     {
         $sql = $this->translate($sql);

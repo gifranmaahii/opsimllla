@@ -17,7 +17,14 @@ try {
         $password = getenv('DB_PASS') ?: getenv('DB_PASSWORD') ?: '';
         $port     = getenv('DB_PORT') ?: 5432;
 
-        $dbconnect = new PgSQLAdapter("pgsql:host=$host;port=$port;dbname=$dbname", $user, $password);
+        // Paksa IPv4 karena Vercel serverless sering gagal koneksi lewat IPv6.
+        $ipv4 = gethostbyname($host);
+        $hostaddr = filter_var($ipv4, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? $ipv4 : $host;
+
+        // Supabase memerlukan SSL.
+        $dsn = "pgsql:host=$host;hostaddr=$hostaddr;port=$port;dbname=$dbname;sslmode=require";
+
+        $dbconnect = new PgSQLAdapter($dsn, $user, $password);
     } else {
         $dbconnect = new PDO('mysql:host=localhost;dbname=PreludeModule4', "root", "");
     }
