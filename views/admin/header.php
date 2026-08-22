@@ -1,4 +1,4 @@
-<?php session_start();  include '../../Config/page.php'; include '../../Config/conn.php';?>
+<?php session_start();  include '../../config/page.php'; include '../../config/conn.php';?>
 <!DOCTYPE html>
 <html lang="en">
 

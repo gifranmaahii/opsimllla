@@ -9,6 +9,17 @@
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = trim($uri, '/');
 
+// Shortcut: beberapa URL XAMPP sering diakses tanpa folder views/ atau auth/
+$shortcuts = [
+    'login.php'      => 'views/login.php',
+    'home.php'       => 'views/home.php',
+    'portal.php'     => 'views/portal.php',
+];
+
+if (isset($shortcuts[$uri])) {
+    $uri = $shortcuts[$uri];
+}
+
 // Default ke halaman home
 if ($uri === '') {
     $uri = 'views/home.php';
