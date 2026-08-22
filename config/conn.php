@@ -15,22 +15,30 @@ try {
         $dbname   = getenv('DB_NAME') ?: 'postgres';
         $user     = getenv('DB_USER') ?: 'postgres';
         $password = getenv('DB_PASS') ?: getenv('DB_PASSWORD') ?: '';
-        $port     = getenv('DB_PORT') ?: 5432;
+        $sslmode  = getenv('DB_SSLMODE') ?: 'require';
 
-        // Paksa IPv4 karena Vercel serverless sering gagal koneksi lewat IPv6.
-        $ipv4 = gethostbyname($host);
-        $hostaddr = filter_var($ipv4, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) ? $ipv4 : $host;
+        // Shared pooler/Supavisor (serverless) biasanya pakai port 6543,
+        // sedangkan direct connection Supabase pakai 5432.
+        $port = getenv('DB_PORT') ?: (strpos($host, 'pooler.supabase.com') !== false ? 6543 : 5432);
 
-        // Supabase memerlukan SSL.
-        $dsn = "pgsql:host=$host;hostaddr=$hostaddr;port=$port;dbname=$dbname;sslmode=require";
+        $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=$sslmode;connect_timeout=10";
 
-        $dbconnect = new PgSQLAdapter($dsn, $user, $password);
+        $dbconnect = new PgSQLAdapter($dsn, $user, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        ]);
     } else {
         $dbconnect = new PDO('mysql:host=localhost;dbname=PreludeModule4', "root", "");
+        $dbconnect->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    }
+} catch (PDOException $e) {
+    $msg   = $e->getMessage();
+    $extra = '';
+
+    if (!empty($host) && stripos($host, 'db.') === 0 && stripos($host, '.supabase.co') !== false) {
+        $extra = ' Catatan: host db.***.supabase.co hanya IPv6. '
+               . 'Gunakan host Supavisor pooler (aws-0-<region>.pooler.supabase.com, port 6543) untuk Vercel/serverless.';
     }
 
-    $dbconnect->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die('Database connection failed: ' . $e->getMessage());
+    die('Database connection failed: ' . $msg . $extra);
 }
 ?>
