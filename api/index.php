@@ -18,8 +18,9 @@ $root   = realpath(__DIR__ . '/..');
 $target = realpath($root . '/' . $uri);
 
 if ($target && strpos($target, $root) === 0 && is_file($target)) {
-    // Pastikan relative path di file PHP bekerja dari root project
-    chdir($root);
+    // Ubah working directory ke folder file target, supaya relative include
+    // seperti ../config/page.php bekerja sama seperti di XAMPP.
+    chdir(dirname($target));
     include $target;
 } else {
     http_response_code(404);
