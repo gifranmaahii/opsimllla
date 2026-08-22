@@ -26,7 +26,7 @@ $password_admin = '123456';
 
 		if($row->rowCount() > 0){
 			$_SESSION['username'] = $data['username'];
-			$_SESSION['division'] = $data['division_name'];
+			$_SESSION['division'] = strtolower(trim($data['division_name']));
 			$_SESSION['status'] = "login";
 			header("location:../views/user/".$_SESSION['division']."/home.php?page=home");
 		}else{

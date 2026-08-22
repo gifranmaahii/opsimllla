@@ -3,8 +3,8 @@
 
 	//Check login status
 	if ($_SESSION['status'] == 'login') {
-		if ($_SESSION['division'] == 'client') {
-			header("location: ../".$_SESSION['division']."/home.php?page=home");
+		if (strtolower($_SESSION['division'] ?? '') == 'client') {
+			header("location: ../client/home.php?page=home");
 			isset($_SESSION['status']);
 		}else{
 			header("location: ../login.php?message=you are not admin");
