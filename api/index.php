@@ -3,6 +3,7 @@
  * Vercel entry point / router
  * Semua request non-asset diarahkan ke sini,
  * lalu diteruskan ke file PHP yang sesuai.
+ * Trigger deploy: fresh build.
  */
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
